@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f3ee" />
+    <title>Foto em Ordem</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Foto em Ordem, início">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>foto<span class="wordmark-light">emordem</span></span>
+        </a>
+        <div class="topbar-note"><span class="status-dot"></span> Organização local e privada</div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">BIBLIOTECA FOTOGRÁFICA <span>·</span> ORGANIZADOR</p>
+          <h1>Suas fotos,<br /><em>no lugar certo.</em></h1>
+          <p class="intro-copy">Reúna imagens de várias pastas e organize tudo pela data original de captura.</p>
+        </section>
+
+        <section class="workspace" aria-label="Configuração da organização">
+          <div class="source-column">
+            <div class="section-heading"><span class="step">01</span><h2>De onde vêm as fotos?</h2></div>
+            <button class="folder-picker source-picker" id="choose-sources" type="button">
+              <span class="picker-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v10h-17z"/><path d="M3.5 8.5v-2a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v1"/></svg>
+              </span>
+              <span class="picker-text"><strong>Selecionar pastas</strong><small>Escolha uma ou mais pastas de origem</small></span>
+              <span class="picker-arrow" aria-hidden="true">+</span>
+            </button>
+            <div class="selected-folders" id="source-list" aria-live="polite">
+              <p class="empty-state">Nenhuma pasta selecionada</p>
+            </div>
+          </div>
+
+          <div class="destination-column">
+            <div class="section-heading"><span class="step">02</span><h2>Para onde vão?</h2></div>
+            <button class="folder-picker destination-picker" id="choose-destination" type="button">
+              <span class="picker-icon destination-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v10h-17z"/><path d="M3.5 8.5v-2a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v1"/><path d="M12 11v5m-2.5-2.5h5"/></svg>
+              </span>
+              <span class="picker-text"><strong>Selecionar destino</strong><small id="destination-label">Escolha a pasta principal de destino</small></span>
+              <span class="picker-arrow" aria-hidden="true">+</span>
+            </button>
+            <div class="destination-preview" id="destination-preview">
+              <span class="preview-glyph" aria-hidden="true">↳</span>
+              <span>As imagens serão agrupadas assim:</span>
+              <code>2026<span>/</span>12</code>
+            </div>
+          </div>
+        </section>
+
+        <section class="options" aria-label="Opções de organização">
+          <div class="option-block mode-block">
+            <div class="option-title"><span class="step">03</span><h2>O que fazer com os arquivos?</h2></div>
+            <div class="segmented" role="group" aria-label="Modo de transferência">
+              <button type="button" class="mode-button active" data-mode="copy" aria-pressed="true">Copiar</button>
+              <button type="button" class="mode-button" data-mode="move" aria-pressed="false">Mover</button>
+            </div>
+          </div>
+          <div class="option-block extensions-block">
+            <label class="option-title" for="extensions"><span class="step">04</span><span><strong>Tipos de imagem</strong><small>Separe as extensões por vírgula</small></span></label>
+            <input id="extensions" type="text" spellcheck="false" value="jpg, jpeg, png, heic, heif, tif, tiff, webp, dng, cr2, cr3, nef, arw, orf, rw2, raf" />
+            <label class="dedupe-toggle" for="deduplicate">
+              <input id="deduplicate" type="checkbox" checked />
+              <span><strong>Evitar duplicadas no destino</strong><small>SHA-256 · mantém nomes; conflitos vão para subpastas</small></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="run-section">
+          <div class="run-meta">
+            <div class="progress-copy" id="progress-copy">Pronto para organizar</div>
+            <div class="progress-count" id="progress-count"></div>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+          <div class="run-bottom">
+            <p class="exif-note"><span aria-hidden="true">◷</span> A data EXIF é usada. Arquivos sem data de captura serão ignorados.</p>
+            <div class="run-actions">
+              <button class="cancel-button" id="cancel-organize" type="button" hidden>Cancelar</button>
+              <button class="run-button" id="run-organize" type="button" disabled>
+                <span>Organizar fotos</span><span class="run-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="results" id="results" aria-live="polite" hidden></section>
+      </main>
+      <footer><span>Os arquivos são processados no seu computador.</span><span>FOTO EM ORDEM <b>·</b> 01</span></footer>
+    </div>
+    <script type="module" src="./index.ts"></script>
+  </body>
+</html>
